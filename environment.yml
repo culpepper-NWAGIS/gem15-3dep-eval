@@ -1,0 +1,22 @@
+name: demeval
+channels: [conda-forge]
+dependencies:
+  - python=3.12
+  - numpy
+  - pandas
+  - scipy
+  - rasterio
+  - pyproj
+  # - proj-data      # optional: every PROJ grid offline (large); otherwise fetched on demand
+  - geopandas
+  - pyogrio
+  - shapely
+  - requests
+  - pyyaml
+  - matplotlib
+  - pypdf
+  - openpyxl
+  - pytest
+  - pip
+  - pip:
+      - -e .

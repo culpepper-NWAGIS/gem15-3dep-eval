@@ -1,0 +1,1753 @@
+{
+ "package_version": "0.1.0",
+ "git_commit": "beb976583a3dce412d4afc8b72b2054be9fcbc10",
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "rasterio": "1.5.2",
+  "gdal": "3.12.2",
+  "pyproj": "3.8.0",
+  "proj": "9.8.1",
+  "geopandas": "1.2.1",
+  "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39"
+ },
+ "config": {
+  "name": "fayetteville_pilot",
+  "workdir": "work",
+  "aoi": {
+   "type": "bbox",
+   "bbox": [
+    -94.235,
+    36.03,
+    -94.115,
+    36.13
+   ],
+   "buffer_m": 0
+  },
+  "grid": {
+   "crs": "EPSG:6344",
+   "resolution_m": 15,
+   "block_size": 1024
+  },
+  "gem15": {
+   "catalog_url": "https://storage.googleapis.com/climate-and-sustainability/gem-15_v1.1.0/stac/catalog.json",
+   "asset": "dsm",
+   "bands": [
+    "dtm",
+    "dsm"
+   ],
+   "resampling": "bilinear",
+   "epoch": 2023.5,
+   "access": "https"
+  },
+  "threedep": {
+   "dataset": [
+    "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+    "Digital Elevation Model (DEM) 1 meter"
+   ],
+   "api_url": "https://tnmaccess.nationalmap.gov/api/v1/products",
+   "prefer": "newest",
+   "title_filter": null,
+   "max_tile_mb": 1000,
+   "download": true,
+   "keep_raw": true,
+   "min_valid_fraction": 0.9
+  },
+  "datum": {
+   "reference_geoid": "GEOID18",
+   "proj_network": true,
+   "offset_lattice_px": 32
+  },
+  "landcover": {
+   "source": "esa_worldcover_2021",
+   "nva_classes": [
+    30,
+    40,
+    50,
+    60
+   ],
+   "vva_classes": [
+    10,
+    20,
+    90
+   ],
+   "exclude_classes": [
+    0,
+    70,
+    80,
+    95,
+    100
+   ]
+  },
+  "slope_bins_deg": [
+   0,
+   5,
+   10,
+   20,
+   90
+  ],
+  "sampling": {
+   "per_stratum": 150,
+   "min_spacing_m": 150,
+   "require_homogeneous_3x3": true,
+   "seed": 20261216
+  },
+  "stats": {
+   "hist_range_m": 60.0,
+   "hist_bin_m": 0.01,
+   "bootstrap": 1000
+  },
+  "flags": {
+   "k_nmad": 3.0
+  },
+  "gcp": {
+   "csv": "data/gcp/local_control.csv"
+  }
+ },
+ "config_sha256": "ea7813d3e4120437fa2a111bdd16a1de7618e4b2d82b560e51a52bb6b1cb3d43",
+ "grid": {
+  "crs": "EPSG:6344",
+  "x0": 388725,
+  "y0": 3999075,
+  "res": 15.0,
+  "width": 730,
+  "height": 749
+ },
+ "aoi_area_km2": 119.87102850368741,
+ "bbox_wgs84": [
+  -94.237,
+  36.02799999999999,
+  -94.113,
+  36.132000000000005
+ ],
+ "datum": {
+  "geoid": "GEOID18",
+  "epoch": 2023.5,
+  "egm2008_to_ellipsoid": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=vgridshift grids=us_nga_egm08_25.tif multiplier=1 step proj=unitconvert xy_in=rad xy_out=deg",
+  "wgs84_to_nad83_2011": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step proj=cart ellps=WGS84 step proj=helmert x=0.99343 y=-1.90331 z=-0.52655 rx=0.02591467 ry=0.00942644999999999 rz=0.01159935 s=0.00171504 dx=0.00079 dy=-0.0006 dz=-0.00134 drx=6.667e-05 dry=-0.00075744 drz=-5.133e-05 ds=-0.00010201 t_epoch=1997 convention=coordinate_frame step inv proj=cart ellps=GRS80 step proj=unitconvert xy_in=rad z_in=m xy_out=deg z_out=m",
+  "nad83_2011_to_navd88": "proj=pipeline step proj=unitconvert xy_in=deg xy_out=rad step inv proj=vgridshift grids=us_noaa_g2018u0.tif multiplier=1 step proj=unitconvert xy_in=rad xy_out=deg",
+  "proj_version": "9.8.1"
+ },
+ "gem15_items": [
+  "gem-15_wm95s36"
+ ],
+ "threedep_projects": [
+  "AR_Western_B24 [OPR]",
+  "AR_R6_WashingtonCO_2015 [1m]"
+ ],
+ "threedep_tiles": [
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV880870",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV880870.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:55:31.717-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98d96b66b0183fe184410",
+   "sourceId": "69e98d96b66b0183fe184410"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV880880",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV880880.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:25:27.332-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9895fb66b0183fe181ab8",
+   "sourceId": "69e9895fb66b0183fe181ab8"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV880890",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV880890.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:32:37.421-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98a59b66b0183fe1824d6",
+   "sourceId": "69e98a59b66b0183fe1824d6"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV880900",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV880900.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:54:02.703-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98d69b66b0183fe184240",
+   "sourceId": "69e98d69b66b0183fe184240"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV880910",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV880910.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:05:49.756-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e986b0b66b0183fe180200",
+   "sourceId": "69e986b0b66b0183fe180200"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV880920",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV880920.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:25:59.029-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98973b66b0183fe181b88",
+   "sourceId": "69e98973b66b0183fe181b88"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV880930",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV880930.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:52:20.788-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98d2ab66b0183fe183f90",
+   "sourceId": "69e98d2ab66b0183fe183f90"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV880940",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV880940.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:13:32.605-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e987feb66b0183fe180d8a",
+   "sourceId": "69e987feb66b0183fe180d8a"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV880950",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV880950.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:33:08.540-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e981d5b66b0183fe17d550",
+   "sourceId": "69e981d5b66b0183fe17d550"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV880960",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV880960.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:21:37.966-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e988ecb66b0183fe18163a",
+   "sourceId": "69e988ecb66b0183fe18163a"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV880970",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV880970.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:35:44.999-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98ac5b66b0183fe182938",
+   "sourceId": "69e98ac5b66b0183fe182938"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV880980",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV880980.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:39:35.510-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e982a2b66b0183fe17dc54",
+   "sourceId": "69e982a2b66b0183fe17dc54"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV880990",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV880990.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:25:32.088-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e980f8b66b0183fe17cd80",
+   "sourceId": "69e980f8b66b0183fe17cd80"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV890870",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV890870.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:51:13.596-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9845bb66b0183fe17eb4e",
+   "sourceId": "69e9845bb66b0183fe17eb4e"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV890880",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV890880.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:03:36.310-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98651b66b0183fe17fe76",
+   "sourceId": "69e98651b66b0183fe17fe76"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV890890",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV890890.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:09:55.194-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98767b66b0183fe18083c",
+   "sourceId": "69e98767b66b0183fe18083c"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV890900",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV890900.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:26:46.693-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98998b66b0183fe181cc0",
+   "sourceId": "69e98998b66b0183fe181cc0"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV890910",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV890910.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:03:08.734-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98640b66b0183fe17fdd8",
+   "sourceId": "69e98640b66b0183fe17fdd8"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV890920",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV890920.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:58:22.457-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98580b66b0183fe17f67e",
+   "sourceId": "69e98580b66b0183fe17f67e"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV890930",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV890930.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:04:33.605-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98676b66b0183fe18000e",
+   "sourceId": "69e98676b66b0183fe18000e"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV890940",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV890940.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:49:45.921-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9841bb66b0183fe17e936",
+   "sourceId": "69e9841bb66b0183fe17e936"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV890950",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV890950.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:21:40.528-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e988ebb66b0183fe181632",
+   "sourceId": "69e988ebb66b0183fe181632"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV890960",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV890960.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:17:59.738-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9887db66b0183fe181256",
+   "sourceId": "69e9887db66b0183fe181256"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV890970",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV890970.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:52:37.790-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9848eb66b0183fe17ed6a",
+   "sourceId": "69e9848eb66b0183fe17ed6a"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV890980",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV890980.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:00:13.526-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e985cbb66b0183fe17f94e",
+   "sourceId": "69e985cbb66b0183fe17f94e"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV890990",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV890990.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:20:38.786-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98064b66b0183fe17c73d",
+   "sourceId": "69e98064b66b0183fe17c73d"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV900870",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV900870.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:56:07.934-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98da3b66b0183fe184498",
+   "sourceId": "69e98da3b66b0183fe184498"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV900880",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV900880.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:39:24.016-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9829eb66b0183fe17dc20",
+   "sourceId": "69e9829eb66b0183fe17dc20"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV900890",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV900890.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:02:01.508-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98616b66b0183fe17fc25",
+   "sourceId": "69e98616b66b0183fe17fc25"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV900900",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV900900.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:57:42.106-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9855fb66b0183fe17f566",
+   "sourceId": "69e9855fb66b0183fe17f566"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV900910",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV900910.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:07:31.492-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e97eb0b66b0183fe17b47f",
+   "sourceId": "69e97eb0b66b0183fe17b47f"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV900920",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV900920.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:56:16.459-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98da6b66b0183fe1844ba",
+   "sourceId": "69e98da6b66b0183fe1844ba"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV900930",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV900930.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:27:57.602-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e989c4b66b0183fe181ea8",
+   "sourceId": "69e989c4b66b0183fe181ea8"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV900940",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV900940.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:10:50.966-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e97f3bb66b0183fe17b9a6",
+   "sourceId": "69e97f3bb66b0183fe17b9a6"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV900950",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV900950.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:09:42.461-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9875fb66b0183fe1807e8",
+   "sourceId": "69e9875fb66b0183fe1807e8"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV900960",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV900960.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:41:58.273-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98bb3b66b0183fe18314f",
+   "sourceId": "69e98bb3b66b0183fe18314f"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV900970",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV900970.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:48:30.484-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e983e5b66b0183fe17e776",
+   "sourceId": "69e983e5b66b0183fe17e776"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV900980",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV900980.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:32:23.782-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98a52b66b0183fe182486",
+   "sourceId": "69e98a52b66b0183fe182486"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV900990",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV900990.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:57:49.126-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98564b66b0183fe17f595",
+   "sourceId": "69e98564b66b0183fe17f595"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV910870",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV910870.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:14:53.827-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98836b66b0183fe180f96",
+   "sourceId": "69e98836b66b0183fe180f96"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV910880",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV910880.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:26:06.794-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9897cb66b0183fe181bba",
+   "sourceId": "69e9897cb66b0183fe181bba"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV910890",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV910890.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:29:09.491-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e989e6b66b0183fe182044",
+   "sourceId": "69e989e6b66b0183fe182044"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV910900",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV910900.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:58:26.186-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98581b66b0183fe17f694",
+   "sourceId": "69e98581b66b0183fe17f694"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV910910",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV910910.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:27:58.439-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98140b66b0183fe17d000",
+   "sourceId": "69e98140b66b0183fe17d000"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV910920",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV910920.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:11:28.276-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e97f56b66b0183fe17ba9c",
+   "sourceId": "69e97f56b66b0183fe17ba9c"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV910930",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV910930.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:35:36.902-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98ac2b66b0183fe18290c",
+   "sourceId": "69e98ac2b66b0183fe18290c"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV910940",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV910940.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:44:59.284-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98c12b66b0183fe18350f",
+   "sourceId": "69e98c12b66b0183fe18350f"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV910950",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV910950.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:38:42.840-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98b15b66b0183fe182c34",
+   "sourceId": "69e98b15b66b0183fe182c34"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV910960",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV910960.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:49:00.625-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e983fbb66b0183fe17e828",
+   "sourceId": "69e983fbb66b0183fe17e828"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV910970",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV910970.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:03:15.890-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98645b66b0183fe17fe08",
+   "sourceId": "69e98645b66b0183fe17fe08"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV910980",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV910980.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:49:22.132-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98408b66b0183fe17e8ac",
+   "sourceId": "69e98408b66b0183fe17e8ac"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV910990",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV910990.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:01:49.008-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9860cb66b0183fe17fbd4",
+   "sourceId": "69e9860cb66b0183fe17fbd4"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV920870",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV920870.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:53:42.480-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98d5db66b0183fe1841b4",
+   "sourceId": "69e98d5db66b0183fe1841b4"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV920880",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV920880.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:46:38.477-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9839db66b0183fe17e4d0",
+   "sourceId": "69e9839db66b0183fe17e4d0"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV920890",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV920890.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:12:04.261-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e987bfb66b0183fe180b60",
+   "sourceId": "69e987bfb66b0183fe180b60"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV920900",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV920900.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:09:40.830-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9875eb66b0183fe1807d9",
+   "sourceId": "69e9875eb66b0183fe1807d9"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV920910",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV920910.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:11:54.835-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e97f65b66b0183fe17bb4a",
+   "sourceId": "69e97f65b66b0183fe17bb4a"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV920920",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV920920.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:58:19.900-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9857bb66b0183fe17f66a",
+   "sourceId": "69e9857bb66b0183fe17f66a"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV920930",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV920930.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:14:26.197-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98823b66b0183fe180eee",
+   "sourceId": "69e98823b66b0183fe180eee"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV920940",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV920940.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:37:23.454-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98af0b66b0183fe182aea",
+   "sourceId": "69e98af0b66b0183fe182aea"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV920950",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV920950.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:26:56.381-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98121b66b0183fe17cefc",
+   "sourceId": "69e98121b66b0183fe17cefc"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV920960",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV920960.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:50:13.339-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98429b66b0183fe17e9da",
+   "sourceId": "69e98429b66b0183fe17e9da"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV920970",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV920970.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:36:33.753-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9823eb66b0183fe17d930",
+   "sourceId": "69e9823eb66b0183fe17d930"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV920980",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV920980.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:43:02.186-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98326b66b0183fe17e08a",
+   "sourceId": "69e98326b66b0183fe17e08a"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV920990",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV920990.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:26:38.821-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98993b66b0183fe181c88",
+   "sourceId": "69e98993b66b0183fe181c88"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV930870",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV930870.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:21:14.384-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98074b66b0183fe17c82a",
+   "sourceId": "69e98074b66b0183fe17c82a"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV930880",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV930880.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:43:02.494-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98bd7b66b0183fe1832e5",
+   "sourceId": "69e98bd7b66b0183fe1832e5"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV930890",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV930890.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:03:05.346-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9863eb66b0183fe17fdc4",
+   "sourceId": "69e9863eb66b0183fe17fdc4"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV930900",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV930900.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:54:32.263-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98d7eb66b0183fe18430c",
+   "sourceId": "69e98d7eb66b0183fe18430c"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV930910",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV930910.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:26:19.641-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98985b66b0183fe181c14",
+   "sourceId": "69e98985b66b0183fe181c14"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV930920",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV930920.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:17:47.754-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98016b66b0183fe17c30e",
+   "sourceId": "69e98016b66b0183fe17c30e"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV930930",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV930930.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:56:33.414-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98530b66b0183fe17f37c",
+   "sourceId": "69e98530b66b0183fe17f37c"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV930940",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV930940.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:20:55.231-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e988d2b66b0183fe181552",
+   "sourceId": "69e988d2b66b0183fe181552"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV930950",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV930950.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:20:57.722-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9806bb66b0183fe17c7b8",
+   "sourceId": "69e9806bb66b0183fe17c7b8"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV930960",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV930960.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:26:14.683-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98981b66b0183fe181bf0",
+   "sourceId": "69e98981b66b0183fe181bf0"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV930970",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV930970.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:35:37.613-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98223b66b0183fe17d828",
+   "sourceId": "69e98223b66b0183fe17d828"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV930980",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV930980.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:51:01.457-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98453b66b0183fe17eb00",
+   "sourceId": "69e98453b66b0183fe17eb00"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV930990",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV930990.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:47:11.761-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e983b2b66b0183fe17e5a4",
+   "sourceId": "69e983b2b66b0183fe17e5a4"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV940870",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV940870.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:31:51.274-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98a45b66b0183fe1823e2",
+   "sourceId": "69e98a45b66b0183fe1823e2"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV940880",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV940880.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:58:59.370-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98e1bb66b0183fe1848ab",
+   "sourceId": "69e98e1bb66b0183fe1848ab"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV940890",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV940890.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:51:00.129-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98cf6b66b0183fe183d54",
+   "sourceId": "69e98cf6b66b0183fe183d54"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV940900",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV940900.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:53:09.915-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e984a2b66b0183fe17ee30",
+   "sourceId": "69e984a2b66b0183fe17ee30"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV940910",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV940910.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:58:13.672-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98deeb66b0183fe184783",
+   "sourceId": "69e98deeb66b0183fe184783"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV940920",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV940920.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:08:00.991-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e97ec5b66b0183fe17b549",
+   "sourceId": "69e97ec5b66b0183fe17b549"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV940930",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV940930.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:18:27.832-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9888eb66b0183fe1812d0",
+   "sourceId": "69e9888eb66b0183fe1812d0"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV940940",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV940940.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:46:47.559-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e983a2b66b0183fe17e50a",
+   "sourceId": "69e983a2b66b0183fe17e50a"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV940950",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV940950.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:13:39.501-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e97fb5b66b0183fe17bddc",
+   "sourceId": "69e97fb5b66b0183fe17bddc"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV940960",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV940960.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:06:27.865-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e97e88b66b0183fe17b2ef",
+   "sourceId": "69e97e88b66b0183fe17b2ef"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV940970",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV940970.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:26:15.494-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98982b66b0183fe181bfa",
+   "sourceId": "69e98982b66b0183fe181bfa"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV940980",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV940980.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:54:48.168-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98d86b66b0183fe18436c",
+   "sourceId": "69e98d86b66b0183fe18436c"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV940990",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV940990.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:18:11.266-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98882b66b0183fe18128b",
+   "sourceId": "69e98882b66b0183fe18128b"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV950870",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV950870.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:57:28.759-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98555b66b0183fe17f508",
+   "sourceId": "69e98555b66b0183fe17f508"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV950880",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV950880.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:39:31.983-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e982a1b66b0183fe17dc44",
+   "sourceId": "69e982a1b66b0183fe17dc44"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV950890",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV950890.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:49:50.101-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9841eb66b0183fe17e954",
+   "sourceId": "69e9841eb66b0183fe17e954"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV950900",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV950900.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:41:36.784-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e982e4b66b0183fe17dea4",
+   "sourceId": "69e982e4b66b0183fe17dea4"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV950910",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV950910.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:06:09.730-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e986c2b66b0183fe180286",
+   "sourceId": "69e986c2b66b0183fe180286"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV950920",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV950920.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:53:19.852-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98d4eb66b0183fe184116",
+   "sourceId": "69e98d4eb66b0183fe184116"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV950930",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV950930.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:57:14.303-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98549b66b0183fe17f4a0",
+   "sourceId": "69e98549b66b0183fe17f4a0"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV950940",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV950940.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:10:32.135-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98782b66b0183fe180912",
+   "sourceId": "69e98782b66b0183fe180912"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV950950",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV950950.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:52:15.723-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98d27b66b0183fe183f6a",
+   "sourceId": "69e98d27b66b0183fe183f6a"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV950960",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV950960.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:28:52.082-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9815cb66b0183fe17d0ee",
+   "sourceId": "69e9815cb66b0183fe17d0ee"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV950970",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV950970.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:24:04.223-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98937b66b0183fe181914",
+   "sourceId": "69e98937b66b0183fe181914"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV950980",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV950980.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:42:15.740-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98301b66b0183fe17df7e",
+   "sourceId": "69e98301b66b0183fe17df7e"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV950990",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV950990.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:10:37.918-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e97f30b66b0183fe17b94a",
+   "sourceId": "69e97f30b66b0183fe17b94a"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV960870",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV960870.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T22:00:05.523-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98e31b66b0183fe1849a8",
+   "sourceId": "69e98e31b66b0183fe1849a8"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV960880",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV960880.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:36:40.417-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98241b66b0183fe17d94a",
+   "sourceId": "69e98241b66b0183fe17d94a"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV960890",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV960890.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:38:35.691-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98283b66b0183fe17db34",
+   "sourceId": "69e98283b66b0183fe17db34"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV960900",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV960900.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:09:01.382-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e97eeab66b0183fe17b6d3",
+   "sourceId": "69e97eeab66b0183fe17b6d3"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV960910",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV960910.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:56:04.027-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9851bb66b0183fe17f2b0",
+   "sourceId": "69e9851bb66b0183fe17f2b0"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV960920",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV960920.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:34:58.546-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98211b66b0183fe17d762",
+   "sourceId": "69e98211b66b0183fe17d762"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV960930",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV960930.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:55:37.989-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9850bb66b0183fe17f204",
+   "sourceId": "69e9850bb66b0183fe17f204"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV960940",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV960940.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:33:25.081-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98a7bb66b0183fe18260e",
+   "sourceId": "69e98a7bb66b0183fe18260e"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV960950",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV960950.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:19:12.408-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9889fb66b0183fe181384",
+   "sourceId": "69e9889fb66b0183fe181384"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV960960",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV960960.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:56:09.465-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98da3b66b0183fe1844a0",
+   "sourceId": "69e98da3b66b0183fe1844a0"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV960970",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV960970.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:09:08.430-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e97eefb66b0183fe17b707",
+   "sourceId": "69e97eefb66b0183fe17b707"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV960980",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV960980.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:27:32.189-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e989b2b66b0183fe181df4",
+   "sourceId": "69e989b2b66b0183fe181df4"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV960990",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV960990.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:59:03.713-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9859fb66b0183fe17f798",
+   "sourceId": "69e9859fb66b0183fe17f798"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV970870",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV970870.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:25:58.562-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98106b66b0183fe17cdf8",
+   "sourceId": "69e98106b66b0183fe17cdf8"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV970880",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV970880.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:57:34.785-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98dd1b66b0183fe184675",
+   "sourceId": "69e98dd1b66b0183fe184675"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV970890",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV970890.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:50:00.575-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98423b66b0183fe17e990",
+   "sourceId": "69e98423b66b0183fe17e990"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV970900",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV970900.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:09:15.466-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98750b66b0183fe18072e",
+   "sourceId": "69e98750b66b0183fe18072e"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV970910",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV970910.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:31:32.076-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e981acb66b0183fe17d3c6",
+   "sourceId": "69e981acb66b0183fe17d3c6"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV970920",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV970920.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:47:52.380-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e983c9b66b0183fe17e688",
+   "sourceId": "69e983c9b66b0183fe17e688"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV970930",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV970930.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:43:23.617-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98332b66b0183fe17e0f7",
+   "sourceId": "69e98332b66b0183fe17e0f7"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV970940",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV970940.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:24:51.602-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9894ab66b0183fe1819d0",
+   "sourceId": "69e9894ab66b0183fe1819d0"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV970950",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV970950.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:48:23.461-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98cb3b66b0183fe183aa5",
+   "sourceId": "69e98cb3b66b0183fe183aa5"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV970960",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV970960.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:25:33.006-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e980f9b66b0183fe17cd84",
+   "sourceId": "69e980f9b66b0183fe17cd84"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV970970",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV970970.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:33:46.900-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98a89b66b0183fe1826ae",
+   "sourceId": "69e98a89b66b0183fe1826ae"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV970980",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV970980.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:51:30.684-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98d0ab66b0183fe183e2c",
+   "sourceId": "69e98d0ab66b0183fe183e2c"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV970990",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV970990.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:46:35.979-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9839cb66b0183fe17e4c4",
+   "sourceId": "69e9839cb66b0183fe17e4c4"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV980870",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV980870.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:51:30.950-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98d0bb66b0183fe183e31",
+   "sourceId": "69e98d0bb66b0183fe183e31"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV980880",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV980880.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:15:42.693-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e97fdcb66b0183fe17c03c",
+   "sourceId": "69e97fdcb66b0183fe17c03c"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV980890",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV980890.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:46:51.180-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98c6ab66b0183fe183825",
+   "sourceId": "69e98c6ab66b0183fe183825"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV980900",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV980900.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:41:01.294-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98b87b66b0183fe182fc7",
+   "sourceId": "69e98b87b66b0183fe182fc7"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV980910",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV980910.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:35:54.708-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98229b66b0183fe17d87b",
+   "sourceId": "69e98229b66b0183fe17d87b"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV980920",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV980920.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:41:25.430-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98b98b66b0183fe18306d",
+   "sourceId": "69e98b98b66b0183fe18306d"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV980930",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV980930.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:54:48.753-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e984e6b66b0183fe17f0b0",
+   "sourceId": "69e984e6b66b0183fe17f0b0"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV980940",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV980940.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:55:48.435-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98511b66b0183fe17f246",
+   "sourceId": "69e98511b66b0183fe17f246"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV980950",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV980950.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:20:41.018-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98065b66b0183fe17c74a",
+   "sourceId": "69e98065b66b0183fe17c74a"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV980960",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV980960.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:54:09.042-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e984cab66b0183fe17efb3",
+   "sourceId": "69e984cab66b0183fe17efb3"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV980970",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV980970.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:26:37.029-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98992b66b0183fe181c7d",
+   "sourceId": "69e98992b66b0183fe181c7d"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV980980",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV980980.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:24:25.391-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e980d7b66b0183fe17cc5a",
+   "sourceId": "69e980d7b66b0183fe17cc5a"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV980990",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV980990.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:46:36.665-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98c5fb66b0183fe1837b9",
+   "sourceId": "69e98c5fb66b0183fe1837b9"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV990870",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV990870.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:47:27.526-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e983bdb66b0183fe17e600",
+   "sourceId": "69e983bdb66b0183fe17e600"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV990880",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV990880.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:24:09.482-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e980d1b66b0183fe17cc14",
+   "sourceId": "69e980d1b66b0183fe17cc14"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV990890",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV990890.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:19:45.526-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9804bb66b0183fe17c5f4",
+   "sourceId": "69e9804bb66b0183fe17c5f4"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV990900",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV990900.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:23:11.475-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e980b7b66b0183fe17cb04",
+   "sourceId": "69e980b7b66b0183fe17cb04"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV990910",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV990910.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:18:41.976-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e9802fb66b0183fe17c46e",
+   "sourceId": "69e9802fb66b0183fe17c46e"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV990920",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV990920.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:53:41.588-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e984b8b66b0183fe17ef02",
+   "sourceId": "69e984b8b66b0183fe17ef02"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV990930",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV990930.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:34:35.585-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98205b66b0183fe17d6de",
+   "sourceId": "69e98205b66b0183fe17d6de"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV990940",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV990940.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:48:05.555-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98ca0b66b0183fe183a29",
+   "sourceId": "69e98ca0b66b0183fe183a29"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV990950",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV990950.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:31:09.748-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e981a1b66b0183fe17d364",
+   "sourceId": "69e981a1b66b0183fe17d364"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV990960",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV990960.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:48:57.850-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98cc5b66b0183fe183b69",
+   "sourceId": "69e98cc5b66b0183fe183b69"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV990970",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV990970.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T20:55:01.148-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e984efb66b0183fe17f108",
+   "sourceId": "69e984efb66b0183fe17f108"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV990980",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV990980.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:45:57.001-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98c41b66b0183fe1836a7",
+   "sourceId": "69e98c41b66b0183fe1836a7"
+  },
+  {
+   "title": "USGS Original Product Resolution AR_Western_B24 15SUV990990",
+   "dataset": "Original Product Resolution (OPR) Digital Elevation Model (DEM)",
+   "project": "AR_Western_B24 [OPR]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/OPR/Projects/AR_Western_B24/AR_Western_2_B24/TIFF/USGS_OPR_AR_Western_B24_15SUV990990.tif",
+   "publicationDate": "2026-04-21",
+   "lastUpdated": "2026-04-22T21:09:15.980-06:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/69e98750b66b0183fe180732",
+   "sourceId": "69e98750b66b0183fe180732"
+  },
+  {
+   "title": "USGS one meter x38y399 AR R6-WashingtonCO 2015",
+   "dataset": "Digital Elevation Model (DEM) 1 meter",
+   "project": "AR_R6_WashingtonCO_2015 [1m]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/AR_R6_WashingtonCO_2015/TIFF/USGS_one_meter_x38y399_AR_R6_WashingtonCO_2015.tif",
+   "publicationDate": "2020-03-30",
+   "lastUpdated": "2020-11-16T18:02:45.146-07:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/5eaa4b4482cefae35a21f5ef",
+   "sourceId": "5eaa4b4482cefae35a21f5ef"
+  },
+  {
+   "title": "USGS one meter x38y400 AR R6-WashingtonCO 2015",
+   "dataset": "Digital Elevation Model (DEM) 1 meter",
+   "project": "AR_R6_WashingtonCO_2015 [1m]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/AR_R6_WashingtonCO_2015/TIFF/USGS_one_meter_x38y400_AR_R6_WashingtonCO_2015.tif",
+   "publicationDate": "2020-03-30",
+   "lastUpdated": "2020-11-16T18:02:45.885-07:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/5eaa4b4482cefae35a21f5f3",
+   "sourceId": "5eaa4b4482cefae35a21f5f3"
+  },
+  {
+   "title": "USGS one meter x39y399 AR R6-WashingtonCO 2015",
+   "dataset": "Digital Elevation Model (DEM) 1 meter",
+   "project": "AR_R6_WashingtonCO_2015 [1m]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/AR_R6_WashingtonCO_2015/TIFF/USGS_one_meter_x39y399_AR_R6_WashingtonCO_2015.tif",
+   "publicationDate": "2020-03-30",
+   "lastUpdated": "2020-11-16T18:02:53.469-07:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/5eaa4b7282cefae35a21f713",
+   "sourceId": "5eaa4b7282cefae35a21f713"
+  },
+  {
+   "title": "USGS one meter x39y400 AR R6-WashingtonCO 2015",
+   "dataset": "Digital Elevation Model (DEM) 1 meter",
+   "project": "AR_R6_WashingtonCO_2015 [1m]",
+   "downloadURL": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/1m/Projects/AR_R6_WashingtonCO_2015/TIFF/USGS_one_meter_x39y400_AR_R6_WashingtonCO_2015.tif",
+   "publicationDate": "2020-03-30",
+   "lastUpdated": "2020-11-16T18:02:54.483-07:00",
+   "metaUrl": "https://www.sciencebase.gov/catalog/item/5eaa4b7382cefae35a21f717",
+   "sourceId": "5eaa4b7382cefae35a21f717"
+  }
+ ],
+ "runtime_s": 10.8,
+ "threedep_usage": [
+  {
+   "project": "AR_Western_B24 [OPR]",
+   "cells": 546770,
+   "percent": 100.0
+  },
+  {
+   "project": "AR_R6_WashingtonCO_2015 [1m]",
+   "cells": 0,
+   "percent": 0.0
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "demeval: how does Google GEM-15 compare with USGS 3DEP lidar? A reproducible investigation in Northwest Arkansas"
+version: 0.1.0
+date-released: 2026-12-16
+license: MIT
+repository-code: "https://github.com/culpepper-NWAGIS/gem15-3dep-eval"
+authors:
+  - family-names: Culpepper
+    given-names: Brian
+    affiliation: "Center for Advanced Spatial Technologies, University of Arkansas"
+    orcid: "https://orcid.org/0000-0002-9561-4368"
+keywords: [GEM-15, 3DEP, lidar, DEM, global elevation model, Arkansas]
+references:
+  - type: article
+    title: "GEM-15: Global surface and terrain elevation models (15 meters) from sub-meter optical stereo imagery"
+    authors: [{family-names: Batchu, given-names: V. V.}, {name: "et al."}]
+    year: 2026
+    doi: 10.31223/X55N75

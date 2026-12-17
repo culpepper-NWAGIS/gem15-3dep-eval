@@ -1,0 +1,27 @@
+# Pilot: ~11 x 11 km box over Fayetteville / U of A campus.
+# Small enough for a first run on an 8 GB laptop (~720 x 740 cells at 15 m).
+name: fayetteville_pilot
+workdir: work
+
+aoi:
+  type: bbox
+  bbox: [-94.235, 36.030, -94.115, 36.130]   # west, south, east, north (WGS84); covers the 2022 OPUS points
+
+grid:
+  crs: EPSG:6344          # NAD83(2011) / UTM zone 15N, the usual 3DEP projection here
+  resolution_m: 15
+
+datum:
+  reference_geoid: GEOID18   # check the 3DEP project metadata; use GEOID12B if it says so
+
+threedep:
+  prefer: newest          # where lidar projects overlap, the newest publication wins
+  download: true          # false = stream tiles over HTTPS instead of caching them
+  keep_raw: true          # keep the 1 m tiles: the GCP QC samples them at 1 m
+
+sampling:
+  per_stratum: 150        # open and vegetated ground each; at least 30
+  min_spacing_m: 150
+
+gcp:
+  csv: data/gcp/local_control.csv   # from: demeval opus2gcp <report.pdf> -o <this file>

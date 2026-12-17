@@ -1,0 +1,8 @@
+# Ground control / checkpoints for QC. One row per point. Lines starting with # are ignored.
+# x, y        : coordinates in the CRS given in 'crs' (e.g. EPSG:3433 = NAD83 / Arkansas North (ftUS),
+#               EPSG:6344 = NAD83(2011) / UTM 15N, EPSG:4269 = NAD83 lon/lat with x=lon, y=lat)
+# height      : orthometric height; vertical_datum must be NAVD88
+# height_units: m | usft | ft   (usft = US survey foot, ft = international foot)
+# geoid_model : geoid used to reduce GNSS heights (GEOID18, GEOID12B ...)
+# h_acc_m / v_acc_m : stated survey accuracy (1-sigma), metres
+point_id,x,y,crs,height,height_units,vertical_datum,geoid_model,h_acc_m,v_acc_m,source,survey_date,description

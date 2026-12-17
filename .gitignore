@@ -1,0 +1,16 @@
+work/
+.venv/
+venv/
+# personal setup notes stay out of GitHub and any Zenodo DOI
+SETUP.md
+*.partial.tif
+__pycache__/
+*.egg-info/
+.pytest_cache/
+# Local survey control never leaves this machine: everything in data/gcp/ except the
+# blank template is ignored (CSV, PDF reports, spreadsheets), as is data/private/.
+data/gcp/*
+!data/gcp/gcp_template.csv
+data/private/
+# belt and braces: per-point control results never go to Git, wherever they end up
+**/gcp_qc_points.csv

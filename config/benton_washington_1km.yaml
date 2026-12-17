@@ -1,0 +1,33 @@
+# Next step: Benton (05007) + Washington (05143) counties, Arkansas, 1 km buffer.
+# Roughly 5,000 km2 -> ~5,000 x 5,000 cells at 15 m.  Memory stays flat because
+# everything runs in 1024-cell blocks; disk is the constraint: the 1 m 3DEP
+# tiles for this area are tens of GB.  Use download: false to stream them, or
+# keep_raw: false to delete them after aggregation (but then GCP QC at 1 m
+# needs streaming).
+name: benton_washington_1km
+workdir: work
+
+aoi:
+  type: census_counties
+  geoids: ["05007", "05143"]
+  buffer_m: 1000
+  # source: path/or/url/to/county_boundaries   (default: Census TIGER/Line 2023)
+
+grid:
+  crs: EPSG:6344
+  resolution_m: 15
+
+datum:
+  reference_geoid: GEOID18
+
+threedep:
+  prefer: newest
+  download: false
+  keep_raw: false
+
+sampling:
+  per_stratum: 400
+  min_spacing_m: 500
+
+gcp:
+  csv: null

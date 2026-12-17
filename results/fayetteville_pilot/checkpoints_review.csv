@@ -1,0 +1,18 @@
+cp_id,cover,lon,lat,err_dtm_m,flag_score_dtm,slope_deg,worldcover,ref_3dep_m,gem15_dtm_m,map_link,decision,note
+NVA0114,NVA,-94.1701067,36.1115282,-5.2358093,11.62,3.9494116,50,378.09094,372.85513,"https://www.google.com/maps/@36.111528,-94.170107,19z/data=!3m1!1e3",exclude,highway not built for GEM15 in 2022
+VVA0164,VVA,-94.2194336,36.1221249,4.8165283,6.39,3.022909,10,365.7556,370.57214,"https://www.google.com/maps/@36.122125,-94.219434,19z/data=!3m1!1e3",keep,wooded steep slope
+NVA0089,NVA,-94.1793075,36.0692468,-4.0904236,8.95,4.679231,50,418.3434,414.253,"https://www.google.com/maps/@36.069247,-94.179307,19z/data=!3m1!1e3",exclude,Under Const in late 2021 for GEM15
+NVA0085,NVA,-94.1705945,36.121936,3.59729,8.93,0.93095547,40,397.45697,401.05426,"https://www.google.com/maps/@36.121936,-94.170595,19z/data=!3m1!1e3",exclude,johnson gravel pit work in 2021 for GEM15
+NVA0128,NVA,-94.1406613,36.1266873,3.2941895,8.22,1.2002712,40,384.24146,387.53564,"https://www.google.com/maps/@36.126687,-94.140661,19z/data=!3m1!1e3",exclude,appt buildings blt in 2022
+NVA0046,NVA,-94.1770423,36.1295808,-3.0636292,6.57,7.2288637,30,382.4497,379.38608,"https://www.google.com/maps/@36.129581,-94.177042,19z/data=!3m1!1e3",exclude,jonnson gravel pit large work done in 2022
+VVA0174,VVA,-94.210922,36.1213999,2.8634033,3.89,4.3137927,10,381.17712,384.04053,"https://www.google.com/maps/@36.121400,-94.210922,19z/data=!3m1!1e3",keep,wooded draw clear creek
+VVA0273,VVA,-94.1266132,36.1234396,2.716278,3.7,7.055237,10,404.9654,407.68167,"https://www.google.com/maps/@36.123440,-94.126613,19z/data=!3m1!1e3",keep,wooded slope
+NVA0126,NVA,-94.1782748,36.078182,-2.6256104,5.55,5.236907,30,422.6278,420.0022,"https://www.google.com/maps/@36.078182,-94.178275,19z/data=!3m1!1e3",keep,wedington/vista drive
+VVA0213,VVA,-94.1454503,36.0661944,-2.5931091,3.1,6.6545362,10,509.17197,506.57886,"https://www.google.com/maps/@36.066194,-94.145450,19z/data=!3m1!1e3",keep,wooded sequyah entry
+VVA0214,VVA,-94.2090861,36.0341963,2.532135,3.46,17.015577,10,455.62878,458.16092,"https://www.google.com/maps/@36.034196,-94.209086,19z/data=!3m1!1e3",keep,wooded mt sequaya kit side of mt
+VVA0235,VVA,-94.1510555,36.0622191,-2.5169373,3.01,12.541855,10,448.61978,446.10284,"https://www.google.com/maps/@36.062219,-94.151055,19z/data=!3m1!1e3",keep,wooded walker cem hill
+NVA0110,NVA,-94.1736023,36.1224475,-1.8674316,3.78,1.489442,60,395.18958,393.32214,"https://www.google.com/maps/@36.122447,-94.173602,19z/data=!3m1!1e3",exclude,bare gravel pit in johnson
+NVA0008,NVA,-94.1913079,36.0587155,1.7210999,4.56,5.1738267,50,398.28708,400.00818,"https://www.google.com/maps/@36.058715,-94.191308,19z/data=!3m1!1e3",keep,ramay bus pickup
+NVA0059,NVA,-94.2285577,36.0444109,1.7139893,4.55,1.1035265,40,379.60062,381.3146,"https://www.google.com/maps/@36.044411,-94.228558,19z/data=!3m1!1e3",keep,farmington storage bldgs
+NVA0036,NVA,-94.1772323,36.1199777,1.5961609,4.27,0.60270846,50,397.6197,399.21585,"https://www.google.com/maps/@36.119978,-94.177232,19z/data=!3m1!1e3",keep,johnson stable site  unchanged
+NVA0081,NVA,-94.1218012,36.0898128,-1.5637207,3.08,6.0102944,60,421.12964,419.56592,"https://www.google.com/maps/@36.089813,-94.121801,19z/data=!3m1!1e3",keep,265 drive stable area
