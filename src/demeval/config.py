@@ -59,6 +59,16 @@ DEFAULTS: dict[str, Any] = {
     "stats": {"hist_range_m": 60.0, "hist_bin_m": 0.01, "bootstrap": 1000},
     "flags": {"k_nmad": 3.0},   # checkpoint flagged if |e - median| > k * NMAD in its stratum
     "gcp": {"csv": None},
+    "site": {
+        "out_dir": "docs",
+        "title": "How close is a free, worldwide elevation model to local lidar?",
+        "subtitle": "GEM-15 v1.1 compared with USGS 3DEP lidar",
+        "gem15_dates": None,      # e.g. "Dec 2021 - Jun 2022" (from your imagery review)
+        "lidar_dates": None,      # e.g. "Mar 2024 - Mar 2025" (from the lidar tile metadata)
+        "repo_url": None,
+        "overture_release": "2026-11-18.0",
+        "overture_max_zoom": 15,
+    },
 }
 
 GEOID_GRIDS = {

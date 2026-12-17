@@ -254,6 +254,20 @@ def cmd_publish(cfg, with_rasters: bool) -> int:
     return 0
 
 
+def cmd_overture(cfg, release: str | None) -> int:
+    from .config import run_dir
+    from .overture import extract_overture
+    meta = json.loads((run_dir(cfg) / "run_metadata.json").read_text())
+    s = cfg["site"]
+    out = Path(s["out_dir"]) / cfg["name"] / "tiles"
+    done = extract_overture(meta["bbox_wgs84"], out, release or s["overture_release"],
+                            max_zoom=int(s["overture_max_zoom"]))
+    for theme, (path, n, mb) in done.items():
+        print(f"  {theme:15s} {n:5d} tiles  {mb:6.1f} MB  -> {path}")
+    print("Basemap: (c) OpenStreetMap contributors, Overture Maps Foundation")
+    return 0
+
+
 def main(argv=None) -> int:
     p = argparse.ArgumentParser(prog="demeval", description="GEM-15 vs 3DEP accuracy evaluation")
     sub = p.add_subparsers(dest="command", required=True)
@@ -264,6 +278,11 @@ def main(argv=None) -> int:
     pr.add_argument("--redo", nargs="*", default=[], choices=list(REDO_FILES),
                     help="delete these steps' cached outputs and recompute them (list later "
                          "dependent steps too, e.g. --redo threedep derive)")
+    ps = sub.add_parser("site", help="write docs/<name>/index.html (map) and report.html (no map)")
+    ps.add_argument("config")
+    pv = sub.add_parser("overture", help="extract Overture basemap tiles for the study area page")
+    pv.add_argument("config")
+    pv.add_argument("--release", help="Overture release, e.g. 2026-11-18.0 (default from config)")
     pp = sub.add_parser("publish", help="copy shareable results into results/<name>/ for GitHub")
     pp.add_argument("config")
     pp.add_argument("--with-rasters", action="store_true",
@@ -272,7 +291,7 @@ def main(argv=None) -> int:
     po.add_argument("inputs", nargs="+", help="PDF or text files, or folders of them")
     po.add_argument("-o", "--out", required=True, help="output CSV, e.g. data/gcp/local_control.csv")
     po.add_argument("--config", help="warn if points fall outside this config's bbox")
-    for sp in (pc, pr, pp, po):
+    for sp in (pc, pr, pp, po, ps, pv):
         sp.add_argument("-v", "--verbose", action="store_true")
     a = p.parse_args(argv)
     logging.basicConfig(level=logging.DEBUG if a.verbose else logging.INFO,
@@ -285,6 +304,13 @@ def main(argv=None) -> int:
         return cmd_check(cfg)
     if a.command == "publish":
         return cmd_publish(cfg, a.with_rasters)
+    if a.command == "site":
+        from .site import write_site
+        out = write_site(cfg)
+        print(f"Wrote {out}/index.html (with map) and {out}/report.html (no map)")
+        return 0
+    if a.command == "overture":
+        return cmd_overture(cfg, a.release)
     return cmd_run(cfg, a.redo)
 
 

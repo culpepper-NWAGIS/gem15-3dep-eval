@@ -37,7 +37,8 @@ def fig_histograms(acc: dict, bands: list[str], out: Path) -> Path:
             k = int(round(0.1 / a.bin))  # regroup 1 cm bins to 10 cm
             h = a.hist[: len(a.hist) // k * k].reshape(-1, k).sum(1)
             x = a.edges[: len(h) * k: k] + 0.05
-            ax.plot(x, h / h.sum() / 0.1, color=COLORS[cover], label=f"{cover} (n={a.n:,})")
+            ax.plot(x, h / h.sum() / 0.1, color=COLORS[cover],
+                    label=f"{COVER_LABEL[cover]} (n={a.n:,})")
         ax.axvline(0, color="k", lw=0.6)
         ax.set_xlim(-10, 10)
         ax.set_xlabel(f"GEM-15 {b} − 3DEP (m)")
@@ -58,7 +59,7 @@ def fig_slope(df: pd.DataFrame, bands: list[str], out: Path) -> Path:
         xs = np.arange(len(labels))
         for j, cover in enumerate(("NVA", "VVA")):
             s = sub[sub.cover == cover].set_index("slope").reindex(labels)
-            ax.bar(xs + (j - 0.5) * 0.38, s.rmse_m, 0.38, color=COLORS[cover], label=cover)
+            ax.bar(xs + (j - 0.5) * 0.38, s.rmse_m, 0.38, color=COLORS[cover], label=COVER_LABEL[cover])
         ax.set_xticks(xs, labels)
         ax.set_ylabel("RMSE (m)")
         ax.set_title(f"{b.upper()} RMSE by slope")
@@ -194,6 +195,11 @@ def write_report(cfg, meta, full_df, cp_df, gcp_sum, figs: dict, out: Path, scre
          f"- 3DEP projects (priority order): {'; '.join(meta['threedep_projects'])}"),
         f"- Datum: EGM2008 → NAVD88 ({meta['datum']['geoid']}), WGS 84 (G1762) → NAD83(2011) at epoch {meta['datum']['epoch']}"]),
         "## Summary",
+        ("**What these numbers measure.** Every accuracy figure in this report is **vertical**: "
+         "the difference in ground height (GEM-15 minus lidar, NAVD88) at the same place. Horizontal "
+         "accuracy of individual points was not measured, because a smooth 15 m surface has no sharp "
+         "features to match point by point. The one horizontal result is the whole-surface shift "
+         "estimated in *Horizontal alignment* below."),
         *([summary_sentences(full_df, cp_df, band, screened, screen_basis)] if band in bands else []),
         ("_`dsm` is a surface model (canopy, buildings). Against a bare-earth reference its "
          "\"error\" under trees is mostly vegetation height, so it is reported for information only._"

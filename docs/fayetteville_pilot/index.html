@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How close is a free, worldwide elevation model to local lidar?</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/pmtiles@4.5.0/dist/pmtiles.js"></script>
+<style>
+:root{--ink:#1d2733;--muted:#5b6774;--line:#dfe3e8;--accent:#1f5f8b;--bg:#fff;--card:#f6f8fa}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 48px}
+h1{font-size:1.85rem;line-height:1.2;margin:0 0 6px}
+h2{font-size:1.3rem;margin:38px 0 10px;padding-top:8px;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:22px 0 6px}
+.sub{color:var(--muted);margin:0 0 22px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card .v{font-size:1.45rem;font-weight:650;color:var(--accent);line-height:1.2}
+.card .l{font-size:.86rem;color:var(--muted);margin-top:4px}
+table{border-collapse:collapse;width:100%;margin:10px 0 4px;font-size:.93rem}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--card);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+figure{margin:18px 0}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
+figcaption{font-size:.88rem;color:var(--muted);margin-top:6px}
+.note{font-size:.88rem;color:var(--muted)}
+footer{margin-top:40px;font-size:.85rem;color:var(--muted)}
+a{color:var(--accent)}
+#mapwrap{position:relative;margin:18px 0 6px}
+#map{width:100%;height:min(72vh,640px);min-height:420px;border:1px solid var(--line);border-radius:10px}
+#panel{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.95);border:1px solid var(--line);
+  border-radius:8px;padding:10px 12px;font-size:.85rem;max-width:250px;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#panel label{display:block;margin:3px 0;cursor:pointer}
+#panel .grad{height:10px;border-radius:3px;margin:6px 0 2px;
+  background:linear-gradient(90deg,#053061,#4393c3,#f7f7f7,#d6604d,#67001f)}
+#panel .ticks{display:flex;justify-content:space-between;color:var(--muted);font-size:.75rem}
+#panel .msg{color:#8a4b00;margin-top:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;vertical-align:middle;margin-right:4px}
+@media (max-width:600px){#panel{position:static;max-width:none;margin-top:8px}}
+</style>
+</head>
+<body>
+<main>
+<h1>How close is a free, worldwide elevation model to local lidar?</h1>
+<p class='sub'>GEM-15 v1.1 compared with 2024-25 USGS 3DEP lidar, Fayetteville, Arkansas pilot · 120 km² (46 mi²)</p>
+<p>Google's <b>GEM-15</b> is a free elevation model covering nearly the whole world at 15 m. Its bare-earth layer (<code>dtm</code>) was compared with a USGS 3DEP lidar bare-earth surface (AR_Western_B24 [OPR], flown Mar 2024 - Mar 2025) over every valid 15 m cell, at randomly placed checkpoints on open and vegetated ground, and at surveyed control points.</p>
+<p class='note'><b>What these numbers measure.</b> Every accuracy figure on this page is <b>vertical</b>: the difference in ground height (GEM-15 minus lidar, NAVD88) at the same place. Horizontal accuracy of individual points was not measured, because a smooth 15 m surface has no sharp features to match point by point. The one horizontal result is an estimate of how far the whole GEM-15 surface is shifted against the lidar: 1.3 m (4.2 ft), under a tenth of a 15 m cell.</p>
+<div class="cards"><div class="card"><div class="v">0.44 m (1.4 ft)</div><div class="l">Typical vertical difference on open ground (NMAD)</div></div><div class="card"><div class="v">0.72 m (2.4 ft)</div><div class="l">Vertical RMSE on open ground, every 15 m cell</div></div><div class="card"><div class="v">1.01 m (3.3 ft)</div><div class="l">Vertical RMSE under vegetation, every 15 m cell</div></div><div class="card"><div class="v">−0.24 m (−0.8 ft)</div><div class="l">Average vertical offset on open ground (GEM-15 − lidar)</div></div><div class="card"><div class="v">0.60 m (2.0 ft)</div><div class="l">Open-ground checkpoint vertical RMSE, 6 change sites set aside (n = 144)</div></div><div class="card"><div class="v">7.6 cm (3.0 in)</div><div class="l">Lidar vs 7 surveyed control points (vertical RMSE)</div></div><div class="card"><div class="v">1.3 m (4.2 ft)</div><div class="l">Horizontal shift of GEM-15 vs lidar (whole surface)</div></div></div>
+<h2>Study area</h2>
+<div id="mapwrap">
+  <div id="map" role="region" aria-label="Map of the study area"></div>
+  <div id="panel">
+    <b>Layers</b>
+    <label><input type="checkbox" id="t-diff" checked> GEM-15 − lidar difference</label>
+    <div class="grad"></div><div class="ticks"><span>−3 m</span><span>0</span><span>+3 m</span></div>
+    <label>Opacity <input type="range" id="op" min="0" max="1" step="0.05" value="0.75"></label>
+    <label><input type="checkbox" id="t-cps" checked> Checkpoints
+      <span class="note">(heavy outline = ground changed)</span></label>
+    <label><input type="checkbox" id="t-bld" checked> Buildings</label>
+    <div class="msg" id="msg"></div>
+  </div>
+</div>
+<p class="note">Black outline: study area. Blue = GEM-15 lower than lidar, red = higher. Click a checkpoint for
+its value. Basemap: © OpenStreetMap contributors, Overture Maps Foundation.</p>
+
+<h2>What we found</h2><ul>
+<li><b>Open ground:</b> GEM-15's height typically falls within 0.44 m (1.4 ft) of the lidar (0.72 m (2.4 ft) RMSE) and sits 0.24 m (0.8 ft) below it on average.</li>
+<li><b>Under vegetation:</b> the typical difference grows to 0.76 m (2.5 ft) (1.01 m (3.3 ft) RMSE); GEM-15 has to predict ground it cannot see.</li>
+<li><b>Slope matters most:</b> open-ground RMSE rises from 0.65 m (2.1 ft) on gentle ground to 2.77 m (9.1 ft) on the steepest slopes, where a 15 m cell cannot follow ravines and hillsides.</li>
+<li><b>Alignment:</b> the two surfaces line up horizontally to within 1.3 m (4.2 ft), under a tenth of a 15 m cell; removing that offset changes nothing measurable.</li>
+<li><b>Some differences are real change:</b> 6 of the largest checkpoint differences were construction or earthwork between GEM-15's imagery (about Dec 2021 - Jun 2022) and the lidar flight.</li>
+<li><b>The reference holds up:</b> at 7 OPUS-surveyed control points the lidar agreed to 7.6 cm (3.0 in) RMSE.</li>
+</ul>
+<h3>Every valid 15 m cell</h3><table><tr><th>Ground</th><th class='n'>Cells</th><th class='n'>Mean (m)</th><th class='n'>RMSE (m)</th><th class='n'>NMAD (m)</th><th class='n'>90% within (m)</th></tr><tr><td>Open ground</td><td class='n'>261,990</td><td class='n'>-0.24</td><td class='n'>0.72</td><td class='n'>0.44</td><td class='n'>1.04</td></tr><tr><td>Vegetated</td><td class='n'>269,008</td><td class='n'>-0.12</td><td class='n'>1.01</td><td class='n'>0.76</td><td class='n'>1.61</td></tr></table>
+<h3>RMSE (m) by slope</h3><table><tr><th>Ground</th><th class='n'>0-5°</th><th class='n'>5-10°</th><th class='n'>10-20°</th><th class='n'>20-90°</th></tr><tr><td>Open ground</td><td class='n'>0.65</td><td class='n'>1.02</td><td class='n'>1.51</td><td class='n'>2.77</td></tr><tr><td>Vegetated</td><td class='n'>0.75</td><td class='n'>1.12</td><td class='n'>1.41</td><td class='n'>1.93</td></tr></table>
+<h3>Random checkpoints</h3><table><tr><th>Ground</th><th class='n'>n</th><th class='n'>RMSE (m)</th><th class='n'>n, change set aside</th><th class='n'>RMSE (m)</th><th class='n'>95% range (m)</th></tr><tr><td>Open ground</td><td class='n'>150</td><td class='n'>0.94</td><td class='n'>144</td><td class='n'>0.60</td><td class='n'>0.50–0.70</td></tr><tr><td>Vegetated</td><td class='n'>150</td><td class='n'>1.04</td><td class='n'>150</td><td class='n'>1.04</td><td class='n'>0.87–1.23</td></tr></table>
+<h3>Checkpoints set aside as ground change</h3><table><tr><th>Checkpoint</th><th>Ground</th><th class='n'>GEM-15 − lidar (m)</th><th>Reason (from imagery review)</th></tr><tr><td>NVA0046</td><td>Open ground</td><td class='n'>-3.06</td><td>Johnson gravel pit large work done in 2022</td></tr><tr><td>NVA0085</td><td>Open ground</td><td class='n'>+3.60</td><td>Johnson gravel pit work in 2021 for GEM15</td></tr><tr><td>NVA0089</td><td>Open ground</td><td class='n'>-4.09</td><td>Under Const in late 2021 for GEM15</td></tr><tr><td>NVA0110</td><td>Open ground</td><td class='n'>-1.87</td><td>bare gravel pit in Johnson</td></tr><tr><td>NVA0114</td><td>Open ground</td><td class='n'>-5.24</td><td>highway not built for GEM15 in 2022</td></tr><tr><td>NVA0128</td><td>Open ground</td><td class='n'>+3.29</td><td>appt buildings blt in 2022</td></tr></table>
+<h2>Figures</h2>
+<figure><img src="img/fig_map_dtm.png" alt="Left: lidar elevation. Right: GEM-15 bare earth minus lidar; pale = within a metre, blue = GEM-15 lower, red = higher." loading="lazy"><figcaption>Left: lidar elevation. Right: GEM-15 bare earth minus lidar; pale = within a metre, blue = GEM-15 lower, red = higher.</figcaption></figure>
+<figure><img src="img/fig_rmse_by_slope.png" alt="Differences grow with slope, for both the bare-earth and surface models." loading="lazy"><figcaption>Differences grow with slope, for both the bare-earth and surface models.</figcaption></figure>
+<figure><img src="img/fig_error_histograms.png" alt="Spread of differences on open and vegetated ground." loading="lazy"><figcaption>Spread of differences on open and vegetated ground.</figcaption></figure>
+<figure><img src="img/fig_map_dsm.png" alt="GEM-15&#x27;s surface model includes trees and buildings; its bare-earth model removes them." loading="lazy"><figcaption>GEM-15&#x27;s surface model includes trees and buildings; its bare-earth model removes them.</figcaption></figure>
+<h2>How it was done</h2><p class='note'>Both surfaces were put on one 15 m grid (NAD83(2011) / UTM 15N, NAVD88 heights). GEM-15 was converted from EGM2008 to NAVD88 (GEOID18) and from WGS 84 to NAD83(2011); the lidar was averaged from its native resolution into each 15 m cell. Land cover (ESA WorldCover 2021) separated open from vegetated ground. Checkpoints with unusually large differences were reviewed against dated imagery, and only those showing real construction or earthwork were set aside. Everything is open source and repeatable; see the code and methods.</p>
+<footer><b>Data credits.</b> GEM-15 v1.1: This dataset is produced by Google (CC-BY 4.0), experimental. Lidar: USGS 3D Elevation Program. Land cover: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. Survey control: OPUS-RS solutions, NOAA National Geodetic Survey. Basemap: © OpenStreetMap contributors, Overture Maps Foundation. Map: MapLibre GL JS. <br>Code and methods: <a href='https://github.com/culpepper-NWAGIS/gem15-3dep-eval'>https://github.com/culpepper-NWAGIS/gem15-3dep-eval</a>. Generated by demeval 0.1.0.</footer>
+</main>
+<script>
+const SITE = {"band": "dtm", "corners": [[-94.236641, 36.131189], [-94.113604, 36.131189], [-94.113604, 36.028782], [-94.236641, 36.028782]], "bounds": [[-94.235, 36.03], [-94.115, 36.13]]};
+const protocol = new pmtiles.Protocol();
+maplibregl.addProtocol("pmtiles", protocol.tile);
+async function have(u){try{const r=await fetch(u,{method:"HEAD"});return r.ok}catch(e){return false}}
+(async () => {
+  const style = {version: 8, sources: {}, layers: [
+    {id: "bg", type: "background", paint: {"background-color": "#eef0ea"}}]};
+  const missing = [];
+  for (const t of ["base", "transportation", "buildings"]) {
+    if (await have(`tiles/${t}.pmtiles`)) style.sources[t] = {type: "vector", url: `pmtiles://tiles/${t}.pmtiles`,
+      attribution: "© OpenStreetMap contributors, Overture Maps Foundation"};
+    else missing.push(t);
+  }
+  if (style.sources.base) style.layers.push(
+    {id: "landcover", type: "fill", source: "base", "source-layer": "land_cover",
+     paint: {"fill-color": ["match", ["get", "subtype"], "forest", "#cfdfc4", "shrub", "#dbe5cc",
+       "grass", "#e3ebd3", "crop", "#ece9d2", "urban", "#e6e2dc", "#e5e8df"], "fill-opacity": .7}},
+    {id: "landuse", type: "fill", source: "base", "source-layer": "land_use",
+     paint: {"fill-color": ["match", ["get", "subtype"], "park", "#d3e6c6", "golf", "#d3e6c6",
+       "residential", "#ebe7e1", "education", "#efe6d2", "#e9e6df"], "fill-opacity": .55}},
+    {id: "water", type: "fill", source: "base", "source-layer": "water",
+     filter: ["==", ["geometry-type"], "Polygon"], paint: {"fill-color": "#a7cbe0"}},
+    {id: "waterline", type: "line", source: "base", "source-layer": "water",
+     filter: ["==", ["geometry-type"], "LineString"],
+     paint: {"line-color": "#86b5d3", "line-width": ["interpolate", ["linear"], ["zoom"], 10, .6, 15, 2]}});
+  if (style.sources.buildings) style.layers.push(
+    {id: "buildings", type: "fill", source: "buildings", "source-layer": "building", minzoom: 12,
+     paint: {"fill-color": "#cbc4ba", "fill-outline-color": "#b4aca1"}});
+  if (style.sources.transportation) style.layers.push(
+    {id: "roads", type: "line", source: "transportation", "source-layer": "segment",
+     filter: ["!=", ["get", "subtype"], "rail"],
+     layout: {"line-cap": "round", "line-join": "round"},
+     paint: {"line-color": ["match", ["get", "class"], ["motorway", "trunk"], "#e8a36c",
+       ["primary", "secondary"], "#f2cf8c", "#ffffff"],
+       "line-width": ["interpolate", ["linear"], ["zoom"], 10,
+         ["match", ["get", "class"], ["motorway", "trunk"], 2, ["primary", "secondary"], 1.2, .4], 16,
+         ["match", ["get", "class"], ["motorway", "trunk"], 9, ["primary", "secondary"], 6, 3]]}},
+    {id: "rail", type: "line", source: "transportation", "source-layer": "segment",
+     filter: ["==", ["get", "subtype"], "rail"], paint: {"line-color": "#9a9a9a", "line-width": 1,
+       "line-dasharray": [3, 2]}});
+  style.sources.diff = {type: "image", url: "data/diff_" + SITE.band + ".png", coordinates: SITE.corners};
+  style.layers.push({id: "diff", type: "raster", source: "diff", paint: {"raster-opacity": .75,
+    "raster-resampling": "nearest"}});
+  style.sources.aoi = {type: "geojson", data: "data/study_area.geojson"};
+  style.layers.push({id: "aoi-halo", type: "line", source: "aoi", paint: {"line-color": "#fff", "line-width": 5}},
+    {id: "aoi", type: "line", source: "aoi", paint: {"line-color": "#1d2733", "line-width": 2.2}});
+  style.sources.cps = {type: "geojson", data: "data/checkpoints.geojson"};
+  style.layers.push({id: "cps", type: "circle", source: "cps", paint: {
+    "circle-radius": ["interpolate", ["linear"], ["zoom"], 10, 3.5, 15, 7],
+    "circle-color": ["interpolate", ["linear"], ["get", "err_m"], -3, "#053061", -1, "#4393c3", 0, "#f7f7f7",
+      1, "#d6604d", 3, "#67001f"],
+    "circle-stroke-color": ["case", ["get", "excluded"], "#000", "#444"],
+    "circle-stroke-width": ["case", ["get", "excluded"], 2.5, .6]}});
+  const map = new maplibregl.Map({container: "map", style, bounds: SITE.bounds,
+    fitBoundsOptions: {padding: window.innerWidth > 600 ? {top: 30, bottom: 30, right: 50, left: 280} : 20}, maxZoom: 17, attributionControl: false, cooperativeGestures: true});
+  map.addControl(new maplibregl.NavigationControl({showCompass: false}), "top-right");
+  map.addControl(new maplibregl.ScaleControl({unit: "imperial"}), "bottom-right");
+  map.addControl(new maplibregl.AttributionControl({compact: true, customAttribution:
+    "GEM-15: Google (CC-BY 4.0) · Lidar: USGS 3DEP · MapLibre"}), "bottom-left");
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  map.on("click", "cps", e => {
+    const p = e.features[0].properties, ex = p.excluded === true || p.excluded === "true";
+    const ft = (Math.abs(p.err_m) * 3.28084).toFixed(1);
+    new maplibregl.Popup().setLngLat(e.lngLat).setHTML(
+      `<b>${esc(p.id)}</b> · ${esc(p.cover)}<br>GEM-15 − lidar: <b>${(+p.err_m).toFixed(2)} m</b> (${ft} ft)` +
+      `<br>Slope ${esc(p.slope_deg)}°` + (ex ? `<br><i>Set aside: ground changed${p.note ? " (" + esc(p.note) + ")" : ""}</i>` : "")
+    ).addTo(map);
+  });
+  map.on("mouseenter", "cps", () => map.getCanvas().style.cursor = "pointer");
+  map.on("mouseleave", "cps", () => map.getCanvas().style.cursor = "");
+  const vis = (id, on) => map.getLayer(id) && map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+  document.getElementById("t-diff").onchange = e => vis("diff", e.target.checked);
+  document.getElementById("t-cps").onchange = e => vis("cps", e.target.checked);
+  document.getElementById("t-bld").onchange = e => vis("buildings", e.target.checked);
+  document.getElementById("op").oninput = e => map.setPaintProperty("diff", "raster-opacity", +e.target.value);
+  if (missing.length) document.getElementById("msg").textContent =
+    "Basemap tiles not found (" + missing.join(", ") + "). Run: demeval overture <config>";
+})();
+</script>
+</body>
+</html>

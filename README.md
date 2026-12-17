@@ -7,6 +7,13 @@ compares GEM-15 with **USGS 3DEP** lidar DEMs using open-source tools only
 (Python, GDAL/rasterio, PROJ), and needs no Earth Engine account and no ArcGIS
 licence.
 
+**All accuracy numbers are vertical**: the difference in ground height
+(GEM-15 minus lidar, NAVD88) at the same place. Horizontal accuracy of
+individual points isn't measured, because a smooth 15 m surface has no sharp
+features to match point by point. The only horizontal result is an estimate of
+how far the whole GEM-15 surface is shifted against the lidar
+(co-registration, step 7 below).
+
 The pilot covers about 120 km² of Fayetteville, Arkansas. Another area needs
 only a new config file.
 
@@ -126,6 +133,30 @@ review decisions and the run metadata. Per-point control results
 `stats_gcp.csv` are. Add `--with-rasters` to include the Cloud-Optimized
 GeoTIFFs; they are large, so keep them out of Git.
 
+## Web pages for the results
+
+```bash
+demeval overture config/fayetteville_pilot.yaml   # once: small Overture basemap for the study area
+demeval site config/fayetteville_pilot.yaml       # writes docs/fayetteville_pilot/
+```
+
+`site` writes two pages, with every number filled in from the run:
+
+- `docs/fayetteville_pilot/index.html`: an interactive MapLibre map (Overture
+  basemap, study-area outline, GEM-15 − lidar difference overlay, checkpoints
+  with the ground-change sites marked) above the written summary and figures.
+- `docs/fayetteville_pilot/report.html`: the same summary and figures, with no
+  map, for pages that bring their own map.
+
+Survey control points are never shown or written. `overture` copies just the
+study-area tiles out of the current Overture release (about a few MB per
+theme), so the map doesn't depend on Overture's inspection-only tile service.
+
+To host them, turn on **GitHub Pages** (repository Settings → Pages → Deploy
+from a branch → `main`, folder `/docs`). The pages are then at
+`https://<user>.github.io/gem15-3dep-eval/fayetteville_pilot/` and
+`…/fayetteville_pilot/report.html`, ready to embed by URL.
+
 ## Data and attribution
 
 | Data | Source | Terms |
@@ -134,6 +165,7 @@ GeoTIFFs; they are large, so keep them out of Git.
 | 3DEP 1 m DEM | USGS The National Map (TNM Access API) | Public domain |
 | ESA WorldCover 2021 v200 | ESA, public COGs on AWS | CC-BY 4.0; © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium |
 | County boundaries | US Census TIGER/Line 2023 | Public domain |
+| Basemap (web page) | Overture Maps Foundation, extracted per release | ODbL and others; credit "© OpenStreetMap contributors, Overture Maps Foundation" |
 
 **If GEM-15 requires a Google login.** `demeval check` reports HTTP 401/403 for
 the STAC catalog in that case. Set `gem15.access: vsigs` in the config, give

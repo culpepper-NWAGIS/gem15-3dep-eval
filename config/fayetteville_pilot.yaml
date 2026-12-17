@@ -25,3 +25,10 @@ sampling:
 
 gcp:
   csv: data/gcp/local_control.csv   # from: demeval opus2gcp <report.pdf> -o <this file>
+
+site:
+  title: "How close is a free, worldwide elevation model to local lidar?"
+  subtitle: "GEM-15 v1.1 compared with 2024-25 USGS 3DEP lidar, Fayetteville, Arkansas pilot"
+  gem15_dates: "Dec 2021 - Jun 2022"   # observed from dated imagery at the change sites
+  lidar_dates: "Mar 2024 - Mar 2025"   # AR_Western_B24 tile metadata
+  repo_url: "https://github.com/culpepper-NWAGIS/gem15-3dep-eval"

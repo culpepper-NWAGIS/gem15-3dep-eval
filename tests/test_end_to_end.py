@@ -191,7 +191,22 @@ def test_pipeline_recovers_known_errors(synthetic):
 
     meta = json.loads((out / "run_metadata.json").read_text())
     assert meta["gem15_items"] == ["gem15_test_tile"]
+    # web pages: both written, numbers filled in, no survey control coordinates anywhere
+    from demeval.config import load_config
+    from demeval.site import write_site
+    site = write_site(load_config(cfg), out_root=out.parent.parent / "docs")
+    idx, plain = (site / "index.html").read_text(), (site / "report.html").read_text()
+    assert "maplibre-gl" in idx and "maplibre-gl" not in plain
+    assert all("Every accuracy figure on this page is <b>vertical</b>" in p and "Typical vertical difference" in p for p in (idx, plain))
+    assert (site / "data" / "diff_dtm.png").exists() and (site / "img" / "fig_map_dtm.png").exists()
+    gj = json.loads((site / "data" / "checkpoints.geojson").read_text())
+    assert len(gj["features"]) == len(cps)
+    gcp_pts = pd.read_csv(out / "gcp_qc_points.csv")
+    blob = "".join(p.read_text(errors="ignore") for p in site.rglob("*") if p.suffix in (".html", ".geojson"))
+    for x in gcp_pts["x"].round(4).astype(str):
+        assert x not in blob
     rep = (out / "REPORT.md").read_text()
+    assert "Every accuracy figure in this report is **vertical**" in rep
     assert "## Summary" in rep and "open ground" in rep and "under vegetation" in rep
     for f in ["fig_error_histograms.png", "fig_rmse_by_slope.png", "fig_map_dtm.png",
               "checkpoints.gpkg", "cog/diff_gem15_dtm_minus_3dep.tif"]:
